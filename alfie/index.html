@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<!--
+  說故事賣自己・實戰 Workshop 企劃書 v3
+
+  ⚠️ 這頁不是 LP，是「合作提案書」，只是借 lp 子網域的託管行為（單頁・對外・不索引・會退役）。
+  真相在 productkit/11-身心靈-阿飛專案/01-企劃書.html —— 要改內容改那邊，再複製過來。
+  🔴 LP1/2/3 改版時不要動這個資料夾，它跟 LP 產品線無關。
+  🔴 這頁刻意不具名（不印主辦方、不印任何人名），因為它會被轉寄給還不確定是誰的主辦單位。
+     不要「順手補上活動名稱」。
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>說故事賣自己・實戰 Workshop 企劃書｜平凡人光頭</title>
+<style>
+  :root {
+    --paper: #FBF7F2;
+    --card: #FFFFFF;
+    --warm: #F8EFE6;
+    --calm: #EFF0F6;
+    --ink: #40322C;
+    --ink-soft: #7E746C;
+    --clay: #B85C38;
+    --indigo: #5E6B91;
+    --gold: #C2974A;
+    --green: #6B8A72;
+    --line: #EBE0D4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    font-size: 20px;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+  p, h1, h2, h3, h4, .title, .verdict, .fit, .closing, .lede { text-wrap: pretty; line-break: strict; overflow-wrap: break-word; }
+  main { max-width: 900px; margin: 0 auto; padding: 70px 44px 100px; }
+
+  /* ── 封面 ── */
+  header { margin-bottom: 72px; padding-bottom: 40px; border-bottom: 2px solid var(--line); }
+  header .for { font-size: 17px; color: var(--clay); letter-spacing: 4px; margin-bottom: 18px; }
+  header h1 { font-size: 42px; line-height: 1.4; margin: 0 0 20px; font-weight: 700; letter-spacing: 1px; }
+  header .sub { font-size: 22px; color: var(--ink-soft); line-height: 1.8; }
+  header .spec { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
+  header .spec span {
+    background: var(--warm); color: var(--clay); font-size: 17px; font-weight: 700;
+    padding: 7px 18px; border-radius: 999px;
+  }
+
+  /* ── 區塊 ── */
+  section { margin-bottom: 80px; }
+  h2 { font-size: 30px; font-weight: 700; margin: 0 0 12px; letter-spacing: 1px; }
+  h2 .num {
+    display: inline-block; background: var(--clay); color: #fff;
+    width: 44px; height: 44px; border-radius: 50%; text-align: center;
+    line-height: 44px; font-size: 22px; margin-right: 14px; vertical-align: 4px;
+  }
+  .note { font-size: 19px; color: var(--ink-soft); margin: 0 0 28px; padding-left: 58px; }
+
+  /* ── 兩極痛點 ── */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pain { background: var(--card); border-radius: 18px; padding: 32px 30px; box-shadow: 0 2px 10px rgba(64,50,44,0.05); }
+  .pain .tag {
+    display: inline-block; background: var(--warm); color: var(--clay);
+    font-size: 17px; font-weight: 700; padding: 5px 18px; border-radius: 999px; margin-bottom: 16px;
+  }
+  .pain h3 { font-size: 26px; margin: 0 0 12px; font-weight: 700; line-height: 1.5; }
+  .pain p { font-size: 19px; color: var(--ink-soft); margin: 0; line-height: 1.85; }
+  .verdict {
+    background: var(--warm); border-radius: 18px; padding: 30px 36px; margin-top: 24px;
+    font-size: 24px; line-height: 1.8; text-align: center; font-weight: 600;
+  }
+  .verdict em { color: var(--clay); font-style: normal; }
+  .lede {
+    background: var(--calm); border-left: 5px solid var(--indigo);
+    border-radius: 12px; padding: 24px 28px; margin-top: 24px; font-size: 20px; line-height: 1.85;
+  }
+  .lede strong { color: var(--indigo); }
+
+  /* ── 三大板塊 ── */
+  .blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .blk {
+    background: var(--card); border-radius: 18px; padding: 30px 26px 28px;
+    box-shadow: 0 2px 10px rgba(64,50,44,0.05); border-top: 6px solid var(--clay);
+    display: flex; flex-direction: column;
+  }
+  .blk:nth-child(2) { border-top-color: var(--indigo); }
+  .blk:nth-child(3) { border-top-color: var(--green); }
+  .blk .kicker { font-size: 16px; font-weight: 700; letter-spacing: 2px; color: var(--ink-soft); margin-bottom: 8px; }
+  .blk h4 { font-size: 24px; font-weight: 700; margin: 0 0 12px; line-height: 1.45; }
+  .blk p { font-size: 18px; color: var(--ink-soft); margin: 0 0 16px; line-height: 1.8; }
+  .blk .out {
+    background: var(--warm); border-radius: 10px; padding: 14px 16px;
+    font-size: 17px; line-height: 1.75; color: var(--ink); margin-top: auto;
+  }
+  .blk:nth-child(2) .out, .blk:nth-child(3) .out { background: var(--calm); }
+  .blk .out b { display: block; font-size: 15px; letter-spacing: 1px; color: var(--ink-soft); margin-bottom: 4px; font-weight: 700; }
+
+  .arrow {
+    text-align: center; font-size: 22px; color: var(--ink-soft);
+    margin: 26px 0 22px; letter-spacing: 6px;
+  }
+  .outputs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .out-card {
+    border-radius: 18px; padding: 32px 30px; color: #fff;
+    background: linear-gradient(135deg, #4D5876, #5E6B91);
+    box-shadow: 0 6px 20px rgba(64,50,44,0.16);
+  }
+  .out-card:nth-child(2) { background: linear-gradient(135deg, #A24F2F, #B85C38); }
+  .out-card .kicker { font-size: 15px; letter-spacing: 3px; opacity: .8; font-weight: 700; margin-bottom: 8px; }
+  .out-card h4 { font-size: 27px; font-weight: 700; margin: 0 0 10px; line-height: 1.45; }
+  .out-card p { font-size: 18px; margin: 0; line-height: 1.8; opacity: .93; }
+
+  /* ── 流程 ── */
+  .flow { background: var(--card); border-radius: 24px; padding: 44px 40px 36px; box-shadow: 0 2px 14px rgba(64,50,44,0.06); }
+  .flow-title { font-size: 24px; font-weight: 700; margin-bottom: 34px; }
+  .stops { position: relative; padding-left: 52px; }
+  .stops::before {
+    content: ""; position: absolute; left: 15px; top: 16px; bottom: 34px; width: 3px;
+    background: linear-gradient(180deg, var(--clay), var(--indigo), var(--green), var(--gold));
+    border-radius: 2px;
+  }
+  .stop { position: relative; padding-bottom: 32px; }
+  .stop:last-child { padding-bottom: 0; }
+  .stop .dot {
+    position: absolute; left: -52px; top: 8px; width: 33px; height: 33px;
+    border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center;
+  }
+  .stop .dot i { width: 17px; height: 17px; border-radius: 50%; display: block; }
+  .stop:nth-child(1) .dot i { background: var(--clay); }
+  .stop:nth-child(2) .dot i { background: var(--clay); }
+  .stop:nth-child(3) .dot i { background: var(--indigo); }
+  .stop:nth-child(4) .dot i { background: var(--green); }
+  .stop:nth-child(5) .dot i { background: var(--gold); }
+  .stop:nth-child(6) .dot i { background: var(--gold); }
+  .stop .body { background: var(--warm); border-radius: 14px; padding: 22px 26px; }
+  .stop.key .body { background: var(--calm); box-shadow: inset 0 0 0 2px var(--indigo); }
+  .stop .no { font-size: 17px; font-weight: 700; color: var(--clay); letter-spacing: 2px; margin-bottom: 4px; }
+  .stop.key .no { color: var(--indigo); }
+  .stop h4 { font-size: 25px; font-weight: 700; margin: 0 0 8px; line-height: 1.5; }
+  .stop p { font-size: 19px; color: var(--ink-soft); margin: 0; line-height: 1.8; }
+  .stop p strong { color: var(--ink); }
+  .stop .made {
+    display: inline-block; margin-top: 12px; background: #fff; border-radius: 999px;
+    padding: 6px 16px; font-size: 16px; font-weight: 700; color: var(--green);
+  }
+
+  /* ── 帶走什麼 ── */
+  .gifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .gift { background: var(--card); border-radius: 18px; padding: 34px 26px; text-align: center; box-shadow: 0 2px 10px rgba(64,50,44,0.05); }
+  .gift .icon {
+    width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 700; color: #fff;
+  }
+  .gift:nth-child(1) .icon { background: var(--clay); }
+  .gift:nth-child(2) .icon { background: var(--indigo); }
+  .gift:nth-child(3) .icon { background: var(--green); }
+  .gift h4 { font-size: 23px; font-weight: 700; margin: 0 0 8px; line-height: 1.5; }
+  .gift .when { font-size: 16px; color: var(--gold); font-weight: 700; letter-spacing: 1px; margin-bottom: 14px; }
+  .gift p { font-size: 18px; color: var(--ink-soft); margin: 0; line-height: 1.8; }
+
+  /* ── 合作 ── */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .who { background: var(--card); border-radius: 18px; padding: 30px; box-shadow: 0 2px 10px rgba(64,50,44,0.05); }
+  .who h4 { font-size: 23px; font-weight: 700; margin: 0 0 16px; }
+  .who:nth-child(1) h4 { color: var(--clay); }
+  .who:nth-child(2) h4 { color: var(--indigo); }
+  .who ul { margin: 0; padding-left: 22px; }
+  .who li { font-size: 19px; color: var(--ink-soft); margin-bottom: 10px; line-height: 1.8; }
+  .who li:last-child { margin-bottom: 0; }
+  .who li strong { color: var(--ink); }
+
+  .asks { margin-top: 24px; }
+  .ask { background: var(--card); border-radius: 14px; padding: 22px 28px; margin-bottom: 14px; border-left: 5px solid var(--gold); }
+  .ask.hard { border-left-color: var(--clay); background: var(--warm); }
+  .ask h4 { font-size: 22px; font-weight: 700; margin: 0 0 6px; }
+  .ask p { font-size: 18px; color: var(--ink-soft); margin: 0; line-height: 1.8; }
+  .ask.hard p { color: var(--ink); }
+
+  .closing {
+    text-align: center; font-size: 27px; line-height: 1.85; color: var(--clay);
+    padding: 46px 20px 10px; border-top: 2px solid var(--line); font-weight: 600; letter-spacing: 1px;
+  }
+  .closing small { display: block; margin-top: 26px; font-size: 16px; color: var(--ink-soft); letter-spacing: 3px; font-weight: 400; }
+
+  @media (max-width: 760px) {
+    body { font-size: 19px; }
+    main { padding: 44px 22px 70px; }
+    header h1 { font-size: 31px; }
+    .pair, .gifts, .split, .blocks, .outputs { grid-template-columns: 1fr; }
+    .note { padding-left: 0; }
+    .flow { padding: 30px 20px; }
+    .stops { padding-left: 42px; }
+    .stop .dot { left: -42px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="for">身心靈老師・講師培訓合作提案</div>
+  <h1>4 小時之後，<br>每位老師都講得出<br>自己的賣點</h1>
+  <div class="sub">身心靈老師的「說故事賣自己」實戰 Workshop</div>
+  <div class="spec">
+    <span>4 小時・實體</span>
+    <span>小班 12 人以內</span>
+    <span>現場做出來，不是聽完</span>
+    <span>3/20・3/21・4/10・4/11 皆可排</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>這群老師卡在哪</h2>
+  <p class="note">他們的課是真的好。卡住的不是內容，是別人不知道他們是誰。</p>
+  <div class="pair">
+    <div class="pain">
+      <span class="tag">狀況一</span>
+      <h3>講得出課，講不出自己</h3>
+      <p>課綱寫得很完整，可是被問「你是做什麼的」，講了三分鐘，對方還是只回一句「喔，很棒」。</p>
+    </div>
+    <div class="pain">
+      <span class="tag">狀況二</span>
+      <h3>知道要曝光，不知道要講什麼</h3>
+      <p>都知道該拍片、該發文。手機架起來了，對著鏡頭一句話也講不出來，就收起來了。</p>
+    </div>
+  </div>
+  <div class="verdict">
+    這兩種看起來不一樣，其實卡在<em>同一個地方</em>──<br>
+    沒有人幫他們，把自己<em>整理成一段講得出口的話</em>。
+  </div>
+  <div class="lede">
+    所以這半天<strong>不講理論，也不是上課</strong>。<br>
+    是一條生產線：進來的時候手上什麼都沒有，出去的時候，
+    手機裡有一支影片，手上有一份講稿。
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>三個板塊，拼成兩個成品</h2>
+  <p class="note">每個板塊都只做一件事，而且當場填完、當場講過一次。</p>
+
+  <div class="blocks">
+    <div class="blk">
+      <div class="kicker">板塊一</div>
+      <h4>端牛肉</h4>
+      <p>一句話讓對方追問「怎麼做到的」。不是報頭銜，是讓他聽見你身上有他要的那個結果。</p>
+      <div class="out"><b>當場填完</b>我從＿＿＿，＿＿＿，變成＿＿＿。</div>
+    </div>
+    <div class="blk">
+      <div class="kicker">板塊二</div>
+      <h4>你的英雄之旅</h4>
+      <p>你為什麼開始做這件事。包含那段你平常不太講的低點——那一段才是別人記住你的地方。</p>
+      <div class="out"><b>當場填完</b>一個講得完整的故事＋三個 30 秒短版</div>
+    </div>
+    <div class="blk">
+      <div class="kicker">板塊三</div>
+      <h4>你的商品本質</h4>
+      <p>你到底讓人在哪一塊變好：事業、財富、感情、家庭、身體？挑一個，不要再說「我什麼都能幫」。</p>
+      <div class="out"><b>當場填完</b>一句講得出口的結果句</div>
+    </div>
+  </div>
+
+  <div class="arrow">▼　三塊串起來　▼</div>
+
+  <div class="outputs">
+    <div class="out-card">
+      <div class="kicker">成品一</div>
+      <h4>一支人設型短影音</h4>
+      <p>當場對鏡頭拍完。別人滑到的第一支不是賣課，是「你怎麼會開始做這個」──朋友會回的是這一句。</p>
+    </div>
+    <div class="out-card">
+      <div class="kicker">成品二</div>
+      <h4>5 分鐘賣自己</h4>
+      <p>同一組材料換一個長度。下一次有人請你上台講幾句、或自我介紹一輪，直接拿出來用。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>當天怎麼走</h2>
+  <p class="note">一句話：每一站都有產出，沒有一站是只有聽。</p>
+
+  <div class="flow">
+    <div class="flow-title">六站・每一站做完一塊</div>
+    <div class="stops">
+
+      <div class="stop">
+        <div class="dot"><i></i></div>
+        <div class="body">
+          <div class="no">站 1</div>
+          <h4>先講一次你現在的版本</h4>
+          <p>不教、不改、不評分。30 秒介紹你自己──<strong>先留下你現在的樣子</strong>，這是等一下你要拿來比的那個底。</p>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="dot"><i></i></div>
+        <div class="body">
+          <div class="no">站 2 ・ 板塊一</div>
+          <h4>把牛肉端上桌</h4>
+          <p>為什麼「我是療癒師」沒有人會追問，而「我從＿＿，變成＿＿」會。一人一句，當場寫、當場試在隔壁那位身上。</p>
+          <span class="made">產出：一句端牛肉</span>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="dot"><i></i></div>
+        <div class="body">
+          <div class="no">站 3 ・ 板塊二</div>
+          <h4>你為什麼開始做這件事</h4>
+          <p>把人生拆成幾段來排，重點不是放哪些高光，是<strong>敢不敢把低的那一段放進去</strong>。那一段放進去，別人才記得住你。</p>
+          <span class="made">產出：一個完整故事＋三個短版</span>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="dot"><i></i></div>
+        <div class="body">
+          <div class="no">站 4 ・ 板塊三</div>
+          <h4>你讓人變好的到底是哪一塊</h4>
+          <p>五個方向挑一個，然後講得出一個具體的人、一個具體的改變。這一站最多人卡住，也最多人當場鬆開。</p>
+          <span class="made">產出：一句結果句</span>
+        </div>
+      </div>
+
+      <div class="stop key">
+        <div class="dot"><i></i></div>
+        <div class="body">
+          <div class="no">站 5 ・ 串起來</div>
+          <h4>5 分鐘賣自己，每個人都上台</h4>
+          <p><strong>三塊接成一段，上台講一次。</strong>同一個人、隔了三小時、同一間教室——站 1 那個 30 秒跟現在這 5 分鐘的差別，不用我說，坐著的 11 個人都聽得出來。</p>
+          <span class="made">產出：一份 5 分鐘講稿</span>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="dot"><i></i></div>
+        <div class="body">
+          <div class="no">站 6 ・ 當場拍</div>
+          <h4>把它剪成 60 秒，拍完再走</h4>
+          <p>講稿縮成口播稿、貼進提詞器、對鏡頭念、手機 App 自動剪。<strong>離開教室前，影片已經在你手機裡。</strong>順便給一張片單：接下來還能拍哪幾支。</p>
+          <span class="made">產出：一支拍好的人設影片</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="lede">
+    <strong>為什麼只收 12 人：</strong>
+    因為「每個人都上台、而且當場拍完」是人數決定的，不是誠意決定的。
+    12 人撐得起來；30 人就只能示範一位，其他人在旁邊看完就回家了。
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>老師會帶走什麼</h2>
+  <p class="note">不是講義。是三樣離開教室就能用的東西。</p>
+  <div class="gifts">
+    <div class="gift">
+      <div class="icon">1</div>
+      <h4>一支拍好的影片</h4>
+      <div class="when">在你手機裡</div>
+      <p>不是範例，是你自己的臉、自己的故事、當天就能發的那一支。</p>
+    </div>
+    <div class="gift">
+      <div class="icon">2</div>
+      <h4>5 分鐘賣自己的講稿</h4>
+      <div class="when">紙本帶走</div>
+      <p>三個板塊填好的那份。下次上台、自我介紹、被人問「你做什麼的」，照著講。</p>
+    </div>
+    <div class="gift">
+      <div class="icon">3</div>
+      <h4>接下來把自己賣好的 3 支片單</h4>
+      <div class="when">紙本帶走</div>
+      <p>就三支，寫好各講什麼。回去照著拍，不用再煩惱「今天要講什麼」。</p>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  你已經療癒過很多人了。<br>
+  接下來這半天，換你被看見。
+  <small>說故事賣自己・實戰 Workshop 企劃書 v3 ・ 2026-11-30 ・ 平凡人光頭</small>
+</div>
+
+</main>
+</body>
+</html>
