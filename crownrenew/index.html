@@ -207,6 +207,17 @@
   .done ol{margin:0 0 10px;padding-left:22px;display:flex;flex-direction:column;gap:7px}
   .done li{font-size:16.5px;color:var(--ink);line-height:1.7;font-weight:600}
   .done .dnote{font-size:14.5px;color:var(--ink2);margin:0}
+  .done .dgo{margin:15px 0 0}
+  .done .dacct{margin:13px 0 12px;background:#fff;border-radius:11px;padding:13px 14px}
+  .done .dk{display:block;font-size:13px;font-weight:800;color:var(--ink2);letter-spacing:1.2px;margin:0 0 4px}
+  .done .dv{display:block;font-size:17px;font-weight:900;color:var(--ink);margin:0 0 10px;
+            font-variant-numeric:tabular-nums;letter-spacing:.3px}
+  .done .copy{display:block;width:100%;margin:0;padding:11px 0;cursor:pointer;
+              background:var(--cta-sm);color:#fff;border:0;border-radius:10px;
+              font-family:var(--sans);font-size:16px;font-weight:800;letter-spacing:1px}
+  .done .copy.ok{background:var(--t)}
+  .done .dagain{margin:12px 0 0;font-size:13.5px}
+  .done .dagain a{color:var(--ink2);text-decoration:underline}
   .tutor{background:var(--card);border:1px solid var(--line);border-radius:18px;
          padding:26px 22px 24px;margin-bottom:22px}
   .tutor h2{margin-bottom:18px}
@@ -457,16 +468,30 @@
         <b id="rhi">收到了</b>
         <p>你的報名已經記下來。<strong>還沒完成</strong>，接下來兩件事做完才算數：</p>
         <ol>
-          <li>轉帳 <strong>NT$600</strong>（帳號就在下面）</li>
-          <li>進 LINE 群，把<strong>轉帳截圖</strong>貼上來</li>
+          <li>進 LINE 群——<strong>先做這個</strong>，點一下就好</li>
+          <li>轉帳 <strong>NT$600</strong>，把<strong>截圖</strong>貼進群裡</li>
         </ol>
+        <p class="dgo"><a href="https://line.me/ti/g/cjU667QAhH" target="_blank" rel="noopener" class="cta small line">加入 LINE 群</a></p>
+        <div class="dacct">
+          <span class="dk">轉帳帳號</span>
+          <b class="dv">代號 700 ＋ 00911911274901</b>
+          <button class="copy" type="button" data-acct="00911911274901">複製帳號</button>
+        </div>
         <p class="dnote">截圖貼進群裡，我們對完帳會在群裡回你一聲。上課連結也會發在群裡。</p>
+        <p class="dagain"><a href="#" id="ragain">不是你本人報名？重新填一次</a></p>
       </div>
     </div>
 
     <div class="step">
-      <b>轉帳 NT$600</b>
-      <p>轉完<strong>截一張圖</strong>，下一步要用。</p>
+      <b>進 LINE 群</b>
+      <p>先做這一步，<strong>點一下就好</strong>。所有人都在同一個群裡。</p>
+      <p>之後的<strong>上課連結、課前提醒、課後錄影</strong>，全部發在這個群，不會再有第二個地方要你顧。</p>
+      <p style="margin-top:12px"><a href="https://line.me/ti/g/cjU667QAhH" target="_blank" rel="noopener" class="cta small line">加入 LINE 群</a></p>
+    </div>
+
+    <div class="step">
+      <b>轉帳 NT$600，截圖貼進群裡</b>
+      <p>轉完<strong>截一張圖</strong>，直接貼在剛剛那個群。我們對完帳會回你一聲——<strong>收到回覆才算報名成功</strong>。</p>
       <div class="bank">
         <div><span class="bk">銀行</span><span class="bv">中華郵政　<span class="code">代號 700</span></span></div>
         <div><span class="bk">分行</span><span class="bv">花蓮中山路郵局</span></div>
@@ -480,14 +505,6 @@
         <p class="bnote">跨行的帳號是 14 碼、不加橫線，就是上面按鈕複製的那一組。<br>
            戶名是本人姓名、不是公司戶——<strong>徐哲彥就是平凡人光頭本人</strong>，轉帳時看到名字請放心。</p>
       </div>
-    </div>
-
-    <div class="step">
-      <b>進 LINE 群，貼轉帳截圖</b>
-      <p>所有人都在同一個群裡。把<strong>轉帳截圖</strong>貼進來，我們對完帳會回你一聲——<strong>收到回覆才算報名成功</strong>。</p>
-      <p>之後的<strong>上課連結、課前提醒、課後錄影</strong>，全部發在這個群，不會再有第二個地方要你顧。</p>
-      <p style="margin-top:12px"><a href="https://line.me/ti/g/cjU667QAhH" target="_blank" rel="noopener" class="cta small line">加入 LINE 群</a><br>
-</p>
     </div>
   </div>
 
@@ -567,6 +584,31 @@
 
   function fail(m){ err.textContent = m; err.hidden = false; }
 
+  var KEY = 'crcc_signed_up';
+
+  function showDone(name){
+    hi.textContent = (name ? name + '，' : '') + '收到了';
+    f.hidden = true; done.hidden = false;
+  }
+
+  // 回訪時把成功畫面叫回來。
+  // 轉帳一定要跳出去開銀行 App，手機記憶體一吃緊就會把這個分頁重載；
+  // 沒有這段的話他切回來看到的是一張空白表單，會以為自己根本沒報成功。
+  // 不捲動——載入時把人硬拉到頁面中間比看到空表單更糟。
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved) showDone(saved);
+  } catch (e0) {}
+
+  var again = document.getElementById('ragain');
+  if (again) again.addEventListener('click', function(ev){
+    ev.preventDefault();
+    try { localStorage.removeItem(KEY); } catch (e1) {}
+    done.hidden = true; f.hidden = false; f.reset();
+    btn.disabled = false; btn.textContent = '送出報名'; err.hidden = true;
+    f.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+
   f.addEventListener('submit', function(e){
     e.preventDefault();
     err.hidden = true;
@@ -583,12 +625,13 @@
 
     btn.disabled = true; btn.textContent = '送出中…';
 
+
     fetch(SHEET_API, { method:'POST', body: JSON.stringify(d) })
       .then(function(r){ return r.json(); })
       .then(function(j){
         if (!j || j.ok !== true) throw new Error('bad');
-        hi.textContent = d.name + '，收到了';
-        f.hidden = true; done.hidden = false;
+        try { localStorage.setItem(KEY, d.name); } catch (e2) {}
+        showDone(d.name);
         done.scrollIntoView({ behavior:'smooth', block:'center' });
       })
       .catch(function(){
