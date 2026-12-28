@@ -45,6 +45,16 @@
   header .kicker{font-size:15px;letter-spacing:4px;color:#E8C89A;font-weight:700;margin-bottom:16px}
   h1{font-size:clamp(28px,7vw,40px);font-weight:900;line-height:1.4;margin:0 0 18px;
      letter-spacing:1px;text-wrap:balance}
+
+  /* ── 中文斷行 ────────────────────────────────────────────────
+     孤字（末行只剩一兩個字）在中文裡特別刺眼，而且它會隨螢幕寬度跑：
+     掃過 360／393／430／768／1280 五個寬度，393 只有 1 處、360 有 8 處、430 有 5 處。
+     逐句塞 <br> 只能顧一個寬度，換一支手機就壞掉——所以交給瀏覽器排。
+       pretty  = 不讓末行落單（內文用）
+       balance = 各行長度盡量平均（短標題用，兩三行才看得出效果）
+     不支援的瀏覽器會忽略它，退回一般斷行，不會壞掉。                    */
+  p,li,summary,small,dd,.aim,.quote,.bnote,.bnote2,.sub,.under,.tail,.fnote,.dnote{text-wrap:pretty}
+  h2,h3,.steps .step>b,.asks b,.hw b,.tutor .who b{text-wrap:balance}
   h1 em{font-style:normal;color:#E8C89A}
   header .sub{font-size:19px;line-height:1.7;color:#E4D2C6;margin:0 0 26px;font-weight:700}
   .facts{margin:0 auto 28px;max-width:320px;padding:13px 16px;
