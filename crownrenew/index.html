@@ -53,8 +53,13 @@
        pretty  = 不讓末行落單（內文用）
        balance = 各行長度盡量平均（短標題用，兩三行才看得出效果）
      不支援的瀏覽器會忽略它，退回一般斷行，不會壞掉。                    */
-  p,li,summary,small,dd,.aim,.quote,.bnote,.bnote2,.sub,.under,.tail,.fnote,.dnote{text-wrap:pretty}
-  h2,h3,.steps .step>b,.asks b,.hw b,.tutor .who b{text-wrap:balance}
+  /* 長段落用 pretty：只管末行別落單，行長保持自然 */
+  p,.aim,.bnote,.bnote2,.fnote,.dnote{text-wrap:pretty}
+  /* 短句用 balance：兩三行的東西要各行等長，pretty 對它們幾乎沒效果。
+     量過才知道差別——短句掛 pretty，360/393/430 三個寬度共 9 處孤字；
+     換成 balance 之後只剩下面實測的結果。                                  */
+  h2,h3,li,summary,small,dt,dd,.sub,.under,.tail,.quote,
+  .steps .step>b,.asks b,.hw b,.tutor .who b,.st>b,.take>b,.fit li,.deadline{text-wrap:balance}
   h1 em{font-style:normal;color:#E8C89A}
   header .sub{font-size:19px;line-height:1.7;color:#E4D2C6;margin:0 0 26px;font-weight:700}
   .facts{margin:0 auto 28px;max-width:320px;padding:13px 16px;
@@ -531,7 +536,7 @@
     </div>
   </div>
 
-  <p style="text-align:center;font-size:15px;color:var(--ink2);margin-top:22px">
+  <p class="deadline" style="text-align:center;font-size:15px;color:var(--ink2);margin-top:22px">
     報名截止：<strong>1/21（三）</strong>　｜　名額不限，但 1/21 之後不再開放
   </p>
 </section>
